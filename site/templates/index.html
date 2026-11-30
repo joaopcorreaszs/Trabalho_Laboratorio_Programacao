@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda de Reuniões — Trabalho Final</title>
+<style>
+  :root {
+    --fundo: #f6f7f9;
+    --cartao: #ffffff;
+    --borda: #e3e7ec;
+    --texto: #1d2530;
+    --suave: #67727f;
+    --azul: #2563eb;
+    --verde: #15803d;
+    --verde-bg: #e8f7ee;
+    --vermelho: #b91c1c;
+    --vermelho-bg: #fdecec;
+    --ambar: #b45309;
+    --ambar-bg: #fdf3e3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--cartao);
+    border-bottom: 1px solid var(--borda);
+    padding: 20px 24px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 20px; }
+  header p { margin: 0; color: var(--suave); font-size: 14px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+  .barra {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  button {
+    font: inherit;
+    font-size: 14px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+    background: var(--cartao);
+    color: var(--texto);
+    cursor: pointer;
+  }
+  button:hover { border-color: #c8cfd8; }
+  button.principal {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: #fff;
+    font-weight: 600;
+  }
+  button.principal:hover { background: #1d4ed8; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  label.caixa {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    color: var(--suave);
+    cursor: pointer;
+  }
+
+  .cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .cartao {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .cartao .rotulo {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--suave);
+    margin-bottom: 6px;
+  }
+  .cartao .valor { font-size: 24px; font-weight: 700; }
+  .cartao .valor.ok { color: var(--verde); }
+  .cartao .valor.ruim { color: var(--vermelho); }
+
+  .secao {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .secao h2 {
+    margin: 0;
+    padding: 14px 18px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--borda);
+    background: #fbfcfd;
+  }
+  .secao h2 small { font-weight: 400; color: var(--suave); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 18px; border-bottom: 1px solid #f0f2f5; }
+  th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--suave);
+    background: #fbfcfd;
+    position: sticky;
+    top: 0;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafbfc; }
+  .rolagem { max-height: 460px; overflow: auto; }
+
+  .etiqueta {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .etiqueta.verde { background: var(--verde-bg); color: var(--verde); }
+  .etiqueta.vermelha { background: var(--vermelho-bg); color: var(--vermelho); }
+  .etiqueta.ambar { background: var(--ambar-bg); color: var(--ambar); }
+
+  .aviso {
+    padding: 12px 18px;
+    font-size: 14px;
+    border-top: 1px solid var(--borda);
+  }
+  .aviso.erro { background: var(--vermelho-bg); color: var(--vermelho); }
+  .aviso.bom { background: var(--verde-bg); color: var(--verde); }
+  .aviso.neutro { background: #f8fafc; color: var(--suave); }
+
+  .vazio {
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--suave);
+    font-size: 14px;
+  }
+  .carregando { padding: 40px; text-align: center; color: var(--suave); }
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    font-size: 13px;
+    color: var(--suave);
+  }
+  code {
+    background: #eef1f5;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  @media (max-width: 620px) {
+    main { padding: 16px; }
+    th, td { padding: 9px 12px; }
+    .ocultar-mobile { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Agenda de Reuniões</h1>
+  <p>Trabalho Final 2026/2 — Python (OO) + Prolog (lógico) + Lisp (funcional)</p>
+</header>
+
+<main>
+  <div class="barra">
+    <button class="principal" id="btn-alocar">Alocar reuniões</button>
+    <button id="btn-salvar">Salvar em saida.json</button>
+    <label class="caixa">
+      <input type="checkbox" id="chk-prolog" checked>
+      Comparar com o Prolog
+    </label>
+  </div>
+
+  <div id="mensagem"></div>
+
+  <div class="cartoes" id="cartoes"></div>
+
+  <div class="secao">
+    <h2>Reuniões alocadas <small id="subtitulo-python"></small></h2>
+    <div id="tabela-python"><div class="vazio">Clique em “Alocar reuniões” para começar.</div></div>
+  </div>
+
+  <div class="secao" id="secao-falhas" style="display:none">
+    <h2>Reuniões não alocadas</h2>
+    <div id="tabela-falhas"></div>
+  </div>
+
+  <div class="secao" id="secao-prolog" style="display:none">
+    <h2>Prolog (CSP) <small id="subtitulo-prolog"></small></h2>
+    <div id="conteudo-prolog"></div>
+  </div>
+
+  <div class="secao" id="secao-salas" style="display:none">
+    <h2>Salas disponíveis</h2>
+    <div id="tabela-salas"></div>
+  </div>
+</main>
+
+<footer>
+  Os dados vêm de <code>dados/entrada.json</code>. O resultado é gravado em
+  <code>dados/saida.json</code>, no mesmo formato da versão de terminal.
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function escapar(texto) {
+  return String(texto).replace(/[&<>"']/g, c => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
+}
+
+function mostrarMensagem(texto, tipo) {
+  $("mensagem").innerHTML = texto
+    ? `<div class="secao"><div class="aviso ${tipo}">${escapar(texto)}</div></div>`
+    : "";
+}
+
+function cartoes(r) {
+  const itens = [
+    ["Alocadas", r.alocadas, r.nao_alocadas > 0 ? "" : "ok"],
+    ["Não alocadas", r.nao_alocadas, r.nao_alocadas > 0 ? "ruim" : "ok"],
+    ["Violações", r.violacoes, r.violacoes > 0 ? "ruim" : "ok"],
+    ["Salas", r.salas, ""],
+    ["Participantes", r.participantes, ""],
+  ];
+  $("cartoes").innerHTML = itens.map(([rotulo, valor, classe]) => `
+    <div class="cartao">
+      <div class="rotulo">${rotulo}</div>
+      <div class="valor ${classe}">${valor}</div>
+    </div>`).join("");
+}
+
+function tabelaPython(lista) {
+  if (!lista.length) {
+    $("tabela-python").innerHTML = '<div class="vazio">Nenhuma reunião alocada.</div>';
+    return;
+  }
+  const linhas = lista.map(a => `
+    <tr>
+      <td><strong>${escapar(a.reuniao)}</strong></td>
+      <td class="ocultar-mobile">${escapar(a.titulo)}</td>
+      <td>${escapar(a.sala)}</td>
+      <td>${escapar(a.horario)}</td>
+      <td class="ocultar-mobile">${a.prioridade}</td>
+      <td class="ocultar-mobile">${a.participantes.length}</td>
+    </tr>`).join("");
+  $("tabela-python").innerHTML = `
+    <div class="rolagem">
+      <table>
+        <thead><tr>
+          <th>Reunião</th><th class="ocultar-mobile">Título</th><th>Sala</th>
+          <th>Horário</th><th class="ocultar-mobile">Pri.</th>
+          <th class="ocultar-mobile">Pessoas</th>
+        </tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>
+    </div>`;
+}
+
+function tabelaFalhas(lista) {
+  const secao = $("secao-falhas");
+  if (!lista.length) { secao.style.display = "none"; return; }
+  secao.style.display = "";
+  $("tabela-falhas").innerHTML = `
+    <table>
+      <thead><tr><th>Reunião</th><th>Título</th><th>Motivo</th></tr></thead>
+      <tbody>${lista.map(f => `
+        <tr><td><strong>${escapar(f.reuniao)}</strong></td>
+        <td>${escapar(f.titulo)}</td>
+        <td><span class="etiqueta vermelha">${escapar(f.motivo)}</span></td></tr>`).join("")}
+      </tbody>
+    </table>`;
+}
+
+function conteudoProlog(p) {
+  const secao = $("secao-prolog");
+  secao.style.display = "";
+  if (!p || !p.disponivel) {
+    $("subtitulo-prolog").textContent = "";
+    $("conteudo-prolog").innerHTML =
+      `<div class="aviso neutro">Indisponível: ${escapar(p ? p.motivo : "não consultado")}</div>`;
+    return;
+  }
+  $("subtitulo-prolog").textContent =
+    `${p.alocadas.length} alocadas · ${p.iguais} iguais ao Python · ${p.divergentes} diferentes`;
+
+  const linhas = p.comparacao.map(c => `
+    <tr>
+      <td><strong>${escapar(c.reuniao)}</strong></td>
+      <td>${escapar(c.python)}</td>
+      <td>${escapar(c.prolog)}</td>
+      <td>${c.igual
+        ? '<span class="etiqueta verde">igual</span>'
+        : '<span class="etiqueta ambar">diferente</span>'}</td>
+    </tr>`).join("");
+
+  $("conteudo-prolog").innerHTML = `
+    <div class="rolagem">
+      <table>
+        <thead><tr>
+          <th>Reunião</th><th>Python</th><th>Prolog</th><th>Comparação</th>
+        </tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>
+    </div>
+    <div class="aviso neutro">
+      O Python decide de forma gulosa; o Prolog explora combinações com
+      backtracking. Divergências são esperadas e mostram que o guloso não
+      garante o ótimo.
+    </div>`;
+}
+
+function tabelaSalas(salas) {
+  if (!salas || !salas.length) return;
+  $("secao-salas").style.display = "";
+  $("tabela-salas").innerHTML = `
+    <table>
+      <thead><tr><th>Sala</th><th>Nome</th><th>Lugares</th><th>Recursos</th></tr></thead>
+      <tbody>${salas.map(s => `
+        <tr><td><strong>${escapar(s.id)}</strong></td>
+        <td>${escapar(s.nome)}</td><td>${s.capacidade}</td>
+        <td>${s.recursos.length
+          ? s.recursos.map(r => `<span class="etiqueta verde">${escapar(r)}</span>`).join(" ")
+          : "—"}</td></tr>`).join("")}
+      </tbody>
+    </table>`;
+}
+
+async function alocar() {
+  const botao = $("btn-alocar");
+  botao.disabled = true;
+  botao.textContent = "Alocando…";
+  mostrarMensagem("");
+  $("tabela-python").innerHTML = '<div class="carregando">Calculando…</div>';
+
+  try {
+    const resposta = await fetch("/api/alocar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usar_prolog: $("chk-prolog").checked }),
+    });
+    const dados = await resposta.json();
+
+    if (!dados.ok) {
+      $("tabela-python").innerHTML = "";
+      mostrarMensagem(dados.erro, "erro");
+      return;
+    }
+
+    cartoes(dados.resumo);
+    $("subtitulo-python").textContent =
+      `${dados.resumo.alocadas} de ${dados.resumo.solicitadas}`;
+    tabelaPython(dados.python);
+    tabelaFalhas(dados.falhas);
+    tabelaSalas(dados.salas);
+
+    if (dados.violacoes.length) {
+      mostrarMensagem(dados.violacoes.length + " violação(ões) de restrição encontrada(s).", "erro");
+    } else {
+      mostrarMensagem("Nenhuma violação: salas compatíveis e ninguém em dois lugares ao mesmo tempo.", "bom");
+    }
+
+    if (dados.prolog) conteudoProlog(dados.prolog);
+  } catch (erro) {
+    mostrarMensagem("Não foi possível falar com o servidor: " + erro.message, "erro");
+    $("tabela-python").innerHTML = "";
+  } finally {
+    botao.disabled = false;
+    botao.textContent = "Alocar reuniões";
+  }
+}
+
+async function salvar() {
+  const botao = $("btn-salvar");
+  botao.disabled = true;
+  const original = botao.textContent;
+  botao.textContent = "Salvando…";
+  try {
+    const resposta = await fetch("/api/salvar", { method: "POST" });
+    const dados = await resposta.json();
+    mostrarMensagem(dados.ok
+      ? "Gravado em " + dados.arquivo
+      : "Erro ao gravar: " + dados.erro, dados.ok ? "bom" : "erro");
+  } catch (erro) {
+    mostrarMensagem("Falha ao salvar: " + erro.message, "erro");
+  } finally {
+    botao.disabled = false;
+    botao.textContent = original;
+  }
+}
+
+$("btn-alocar").addEventListener("click", alocar);
+$("btn-salvar").addEventListener("click", salvar);
+alocar();
+</script>
+</body>
+</html>

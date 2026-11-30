@@ -1,0 +1,267 @@
+{
+  "resumo": {
+    "reunioes_solicitadas": 20,
+    "alocadas": 20,
+    "nao_alocadas": 0,
+    "violacoes_de_restricao": 0,
+    "tempo_python_ms": 0.56,
+    "salas_disponiveis": 8,
+    "participantes": 60
+  },
+  "alocacao_python": [
+    {
+      "reuniao": "R03",
+      "titulo": "Alinhamento de design",
+      "sala": "S1",
+      "horario": "08:00-09:00",
+      "participantes": [
+        "P05",
+        "P07",
+        "P15"
+      ],
+      "prioridade": 3
+    },
+    {
+      "reuniao": "R16",
+      "titulo": "Sincronização de equipe",
+      "sala": "S4",
+      "horario": "08:00-09:00",
+      "participantes": [
+        "P38",
+        "P41",
+        "P43"
+      ],
+      "prioridade": 2
+    },
+    {
+      "reuniao": "R15",
+      "titulo": "Pitch para investidores",
+      "sala": "S3",
+      "horario": "09:00-10:00",
+      "participantes": [
+        "P37",
+        "P42",
+        "P49"
+      ],
+      "prioridade": 5
+    },
+    {
+      "reuniao": "R01",
+      "titulo": "Planejamento trimestral",
+      "sala": "S7",
+      "horario": "09:00-10:00",
+      "participantes": [
+        "P01",
+        "P03",
+        "P08"
+      ],
+      "prioridade": 5
+    },
+    {
+      "reuniao": "R18",
+      "titulo": "Acompanhamento de metas",
+      "sala": "S2",
+      "horario": "10:00-11:00",
+      "participantes": [
+        "P40",
+        "P46",
+        "P50"
+      ],
+      "prioridade": 4
+    },
+    {
+      "reuniao": "R13",
+      "titulo": "Oficina de testes",
+      "sala": "S4",
+      "horario": "10:00-11:00",
+      "participantes": [
+        "P28",
+        "P31",
+        "P35"
+      ],
+      "prioridade": 3
+    },
+    {
+      "reuniao": "R05",
+      "titulo": "Onboarding de estagiários",
+      "sala": "S1",
+      "horario": "11:00-12:00",
+      "participantes": [
+        "P10",
+        "P12",
+        "P23"
+      ],
+      "prioridade": 2
+    },
+    {
+      "reuniao": "R06",
+      "titulo": "Comitê de produtos",
+      "sala": "S2",
+      "horario": "11:00-12:00",
+      "participantes": [
+        "P13",
+        "P16",
+        "P19",
+        "P22"
+      ],
+      "prioridade": 5
+    },
+    {
+      "reuniao": "R04",
+      "titulo": "Retrospectiva",
+      "sala": "S4",
+      "horario": "11:00-12:00",
+      "participantes": [
+        "P09",
+        "P11",
+        "P17"
+      ],
+      "prioridade": 4
+    },
+    {
+      "reuniao": "R20",
+      "titulo": "Encerramento do trimestre",
+      "sala": "S5",
+      "horario": "11:00-12:00",
+      "participantes": [
+        "P15",
+        "P21",
+        "P38",
+        "P51",
+        "P29"
+      ],
+      "prioridade": 5
+    },
+    {
+      "reuniao": "R14",
+      "titulo": "Revisão orçamentária",
+      "sala": "S7",
+      "horario": "11:00-12:00",
+      "participantes": [
+        "P32",
+        "P34",
+        "P36"
+      ],
+      "prioridade": 4
+    },
+    {
+      "reuniao": "R17",
+      "titulo": "Revisão de UX",
+      "sala": "S1",
+      "horario": "13:00-14:00",
+      "participantes": [
+        "P39",
+        "P44",
+        "P45"
+      ],
+      "prioridade": 3
+    },
+    {
+      "reuniao": "R09",
+      "titulo": "Reunião com clientes",
+      "sala": "S2",
+      "horario": "13:00-14:00",
+      "participantes": [
+        "P01",
+        "P16",
+        "P29"
+      ],
+      "prioridade": 5
+    },
+    {
+      "reuniao": "R11",
+      "titulo": "Workshop de acessibilidade",
+      "sala": "S5",
+      "horario": "13:00-14:00",
+      "participantes": [
+        "P21",
+        "P27",
+        "P30"
+      ],
+      "prioridade": 3
+    },
+    {
+      "reuniao": "R10",
+      "titulo": "Sprint review",
+      "sala": "S7",
+      "horario": "13:00-14:00",
+      "participantes": [
+        "P02",
+        "P24",
+        "P26"
+      ],
+      "prioridade": 4
+    },
+    {
+      "reuniao": "R08",
+      "titulo": "Treinamento de vendas",
+      "sala": "S8",
+      "horario": "13:00-14:00",
+      "participantes": [
+        "P18",
+        "P20",
+        "P25"
+      ],
+      "prioridade": 2
+    },
+    {
+      "reuniao": "R02",
+      "titulo": "Revisão de sprint",
+      "sala": "S4",
+      "horario": "14:00-15:00",
+      "participantes": [
+        "P02",
+        "P04",
+        "P06"
+      ],
+      "prioridade": 4
+    },
+    {
+      "reuniao": "R12",
+      "titulo": "Reunião de diretoria",
+      "sala": "S3",
+      "horario": "17:00-18:00",
+      "participantes": [
+        "P08",
+        "P22",
+        "P29",
+        "P33",
+        "P37"
+      ],
+      "prioridade": 5
+    },
+    {
+      "reuniao": "R19",
+      "titulo": "Planejamento de marketing",
+      "sala": "S5",
+      "horario": "17:00-18:00",
+      "participantes": [
+        "P47",
+        "P51",
+        "P54",
+        "P56"
+      ],
+      "prioridade": 3
+    },
+    {
+      "reuniao": "R07",
+      "titulo": "Revisão de código",
+      "sala": "S7",
+      "horario": "17:00-18:00",
+      "participantes": [
+        "P04",
+        "P06",
+        "P14"
+      ],
+      "prioridade": 3
+    }
+  ],
+  "nao_alocadas_python": [],
+  "verificacao": {
+    "ok": true,
+    "violacoes": []
+  },
+  "alocacao_prolog": {
+    "disponivel": false
+  }
+}

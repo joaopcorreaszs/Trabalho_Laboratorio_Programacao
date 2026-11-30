@@ -30,10 +30,21 @@ Desenvolvimento, integração e comparação de paradigmas de programação.
 - **Não citar o nome do agente em arquivos, nomes de arquivo ou saídas do projeto.** Esse nome foi removido do projeto a pedido do usuário.
 
 ## Estado da entrega
-- Python 3.12.7: instalado e funcionando. Testes: `python -m unittest discover -s testes` → 27 testes OK (1 pulado).
-- SWI-Prolog 10.1.21: **instalado nesta máquina** em `C:\Program Files\swipl`. Integração testada e funcionando.
+- Python 3.12.7: instalado e funcionando. Testes: `python -m unittest discover -s testes` → 30 testes OK (1 pulado).
+- SWI-Prolog 10.1.21: **instalado nesta máquina** em `C:\Program Files\swipl`, e adicionado ao PATH do usuário.
 - SBCL (Lisp): **NÃO instalado** — o SourceForge bloqueou todos os downloads automáticos (403/HTML no lugar do .msi). O código Lisp está pronto; falta apenas instalar o SBCL e rodar de novo.
-- Como rodar: `python main.py` (só Python), `python main.py --comparar` (Python + Prolog + Lisp).
+
+## Três formas de executar
+1. Terminal: `python main.py --comparar`
+2. Executável: `dist\agenda.exe` (gerado por `ferramentas/gerar_exe.py`, ~7 MB). Duplo clique roda e pausa no fim; aceita os mesmos argumentos do main.py.
+3. Site: `iniciar_site.bat` ou `python site/app.py` → http://localhost:5000
+
+## Detalhes importantes do empacotamento
+- `main.py` separa `_pasta_recursos()` (sys._MEIPASS quando empacotado) de `_pasta_dados()` (pasta do .exe). Sem isso o .exe procuraria dados na pasta temporária.
+- `python_pkg/integracao.py` também usa `sys._MEIPASS` para achar `prolog/agenda.pl` e `lisp/agenda.lisp` embutidos.
+- Se não houver `entrada.json` ao lado do .exe, usa o embutido — assim o .exe roda em qualquer pasta.
+- O .exe NÃO contém swipl nem sbcl: são programas externos e precisam estar instalados na máquina.
+- O site importa `python_pkg` direto, sem duplicar regras.
 
 ## Bugs corrigidos (não reintroduzir)
 - `_ler_alocacoes` descartava o primeiro e o último item por causa dos colchetes `[` `]` (R01 e R20 sumiam).

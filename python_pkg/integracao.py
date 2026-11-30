@@ -16,10 +16,24 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+
+def _pasta_recursos() -> Path:
+    """Onde estao prolog/agenda.pl e lisp/agenda.lisp.
+
+    Empacotado pelo PyInstaller, os arquivos embutidos ficam em
+    sys._MEIPASS; como script, ficam na raiz do projeto. Sem essa
+    distincao o .exe procuraria o Prolog numa pasta temporaria inexistente.
+    """
+    if getattr(sys, "frozen", False):
+        return Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+    return Path(__file__).resolve().parent.parent
+
+
+RAIZ = _pasta_recursos()
 ARQUIVO_PROLOG = RAIZ / "prolog" / "agenda.pl"
 ARQUIVO_LISP = RAIZ / "lisp" / "agenda.lisp"
 

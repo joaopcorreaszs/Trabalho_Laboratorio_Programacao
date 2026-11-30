@@ -37,7 +37,7 @@ os resultados lado a lado para comparação.
 ## 2. Arquitetura
 
 ```
-main.py                     ← ponto de entrada único
+main.py                     ← ponto de entrada único (terminal)
 python_pkg/
   modelo.py                 ← classes de domínio (OO, herança/composição)
   dados.py                  ← contrato JSON: leitura + validação + escrita
@@ -48,6 +48,11 @@ lisp/agenda.lisp            ← funções puras (horários, salas, ranking)
 dados/entrada.json          ← entrada (contrato documentado abaixo)
 dados/saida.json            ← saída gerada
 testes/test_nucleo.py       ← testes automatizados (unittest)
+site/app.py                 ← servidor Flask (versão web)
+site/templates/index.html   ← página do site
+ferramentas/gerar_exe.py    ← gera dist/agenda.exe com PyInstaller
+ferramentas/comandos_lisp.py← exemplos de comandos Lisp a partir dos dados
+iniciar_site.bat            ← atalho: sobe o site e abre o navegador
 ```
 
 Fluxo de execução:
@@ -144,6 +149,14 @@ sbcl --version
 
 ## 4. Comandos
 
+O projeto tem **três formas de usar**, todas com o mesmo núcleo de regras:
+
+| Forma | Como abrir | Indicação |
+|---|---|---|
+| Terminal | `python main.py --comparar` | execução completa, relatório detalhado |
+| Executável | duplo clique em `dist\agenda.exe` | sem instalar Python |
+| Site | duplo clique em `iniciar_site.bat` | ver e navegar nos resultados |
+
 ### Passo a passo no Windows
 
 1. Abra a pasta do projeto no Explorador de Arquivos.
@@ -180,6 +193,53 @@ Testes:
 ```bash
 python -m unittest discover -s testes -v
 ```
+
+### Executável (Windows, sem instalar Python)
+
+Para gerar `dist\agenda.exe`:
+
+```bash
+python -m pip install pyinstaller
+python ferramentas/gerar_exe.py
+```
+
+O executável tem cerca de 7 MB e já vem com `prolog/agenda.pl`,
+`lisp/agenda.lisp` e `dados/entrada.json` embutidos. Uso:
+
+- **Duplo clique** em `dist\agenda.exe`: roda e mantém a janela aberta até
+  você apertar Enter.
+- **No terminal:** `dist\agenda.exe --comparar` (aceita os mesmos argumentos
+  do `main.py`).
+
+O resultado é gravado em `dist\dados\saida.json`, ao lado do `.exe`.
+
+> **Limite importante:** o executável **não** contém o SWI-Prolog nem o SBCL.
+> Eles são programas separados e precisam estar instalados na máquina. Sem
+> eles, o `.exe` roda apenas com o módulo Python e avisa no terminal. Para
+> levar o trabalho a outro computador com o Prolog funcionando, instale o
+> SWI-Prolog lá também.
+
+### Site (versão web)
+
+```bash
+python -m pip install flask
+python site/app.py
+```
+
+Depois abra **http://localhost:5000**. No Windows, o atalho
+`iniciar_site.bat` faz tudo: sobe o servidor e abre o navegador.
+
+O site mostra:
+
+- cartões com totais (alocadas, não alocadas, violações, salas, participantes);
+- a tabela das reuniões alocadas pelo Python;
+- a **comparação lado a lado** com o Prolog, marcando o que coincidiu e o que
+  divergiu;
+- as salas com capacidade e recursos;
+- botão **Salvar em saida.json**, que grava no mesmo formato do `main.py`.
+
+O site importa `python_pkg` diretamente, então não há regra duplicada: o que
+muda no núcleo aparece automaticamente na web.
 
 Chamada manual dos módulos externos (para demonstrar em apresentação):
 

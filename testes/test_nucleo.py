@@ -323,5 +323,60 @@ class TestIntegracaoLisp(unittest.TestCase):
         self.assertEqual(resultado.dados, [540, 660])
 
 
+class TestSite(unittest.TestCase):
+    """Testa a versao web sem precisar abrir o navegador.
+
+    Usa o cliente de testes do Flask, que chama as rotas em memoria.
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        try:
+            import flask  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("Flask nao esta instalado.")
+
+    def _cliente(self):
+        import sys
+        from pathlib import Path
+
+        raiz = Path(__file__).resolve().parent.parent
+        if str(raiz / "site") not in sys.path:
+            sys.path.insert(0, str(raiz / "site"))
+        import importlib
+
+        modulo = importlib.import_module("app")
+        importlib.reload(modulo)
+        return modulo.app.test_client()
+
+    def test_pagina_inicial_carrega(self) -> None:
+        cliente = self._cliente()
+        resposta = cliente.get("/")
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn("Agenda de Reuni", resposta.get_data(as_text=True))
+
+    def test_alocar_devolve_vinte_reunioes(self) -> None:
+        cliente = self._cliente()
+        resposta = cliente.post("/api/alocar", json={"usar_prolog": False})
+        self.assertEqual(resposta.status_code, 200)
+        dados = resposta.get_json()
+        self.assertTrue(dados["ok"])
+        self.assertEqual(dados["resumo"]["alocadas"], 20)
+        self.assertEqual(dados["resumo"]["violacoes"], 0)
+        self.assertEqual(len(dados["python"]), 20)
+
+    def test_entrada_invalida_devolve_erro_legivel(self) -> None:
+        cliente = self._cliente()
+        quebrado = {
+            "horarios": ["08:00"],
+            "salas": [],
+            "participantes": [],
+            "reunioes": [],
+        }
+        resposta = cliente.post("/api/alocar", json={"entrada": quebrado})
+        self.assertEqual(resposta.status_code, 400)
+        self.assertFalse(resposta.get_json()["ok"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

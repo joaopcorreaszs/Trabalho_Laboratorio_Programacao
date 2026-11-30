@@ -1,14 +1,14 @@
 {
   "resumo": {
-    "reunioes_solicitadas": 20,
+    "reunioes": 20,
+    "solicitadas": 20,
     "alocadas": 20,
     "nao_alocadas": 0,
-    "violacoes_de_restricao": 0,
-    "tempo_python_ms": 0.55,
-    "salas_disponiveis": 8,
+    "violacoes": 0,
+    "salas": 8,
     "participantes": 60
   },
-  "alocacao_python": [
+  "alocadas": [
     {
       "reuniao": "R03",
       "titulo": "Alinhamento de design",
@@ -256,114 +256,6 @@
       "prioridade": 3
     }
   ],
-  "nao_alocadas_python": [],
-  "verificacao": {
-    "ok": true,
-    "violacoes": []
-  },
-  "alocacao_prolog": {
-    "alocadas": [
-      {
-        "reuniao": "R01",
-        "sala": "S1",
-        "inicio": "09:00"
-      },
-      {
-        "reuniao": "R02",
-        "sala": "S1",
-        "inicio": "14:00"
-      },
-      {
-        "reuniao": "R03",
-        "sala": "S1",
-        "inicio": "08:00"
-      },
-      {
-        "reuniao": "R04",
-        "sala": "S1",
-        "inicio": "11:00"
-      },
-      {
-        "reuniao": "R05",
-        "sala": "S1",
-        "inicio": "11:00"
-      },
-      {
-        "reuniao": "R06",
-        "sala": "S2",
-        "inicio": "11:00"
-      },
-      {
-        "reuniao": "R07",
-        "sala": "S1",
-        "inicio": "17:00"
-      },
-      {
-        "reuniao": "R08",
-        "sala": "S3",
-        "inicio": "13:00"
-      },
-      {
-        "reuniao": "R09",
-        "sala": "S2",
-        "inicio": "11:00"
-      },
-      {
-        "reuniao": "R10",
-        "sala": "S1",
-        "inicio": "13:00"
-      },
-      {
-        "reuniao": "R11",
-        "sala": "S3",
-        "inicio": "11:00"
-      },
-      {
-        "reuniao": "R12",
-        "sala": "S3",
-        "inicio": "17:00"
-      },
-      {
-        "reuniao": "R13",
-        "sala": "S1",
-        "inicio": "10:00"
-      },
-      {
-        "reuniao": "R14",
-        "sala": "S1",
-        "inicio": "11:00"
-      },
-      {
-        "reuniao": "R15",
-        "sala": "S3",
-        "inicio": "09:00"
-      },
-      {
-        "reuniao": "R16",
-        "sala": "S1",
-        "inicio": "08:00"
-      },
-      {
-        "reuniao": "R17",
-        "sala": "S1",
-        "inicio": "13:00"
-      },
-      {
-        "reuniao": "R18",
-        "sala": "S2",
-        "inicio": "10:00"
-      },
-      {
-        "reuniao": "R19",
-        "sala": "S3",
-        "inicio": "17:00"
-      },
-      {
-        "reuniao": "R20",
-        "sala": "S3",
-        "inicio": "11:00"
-      }
-    ],
-    "nao_alocadas": []
-  }
+  "nao_alocadas": [],
+  "violacoes": []
 }

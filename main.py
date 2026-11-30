@@ -7,12 +7,21 @@ Uso:
     python main.py --sem-externos           # so Python, sem chamar Prolog/Lisp
     python main.py --comparar               # roda tambem o Prolog (CSP) e compara
 
+Tambem pode ser empacotado como executavel (ver ferramentas/gerar_exe.py):
+
+    agenda.exe            # duplo clique: roda tudo e deixa a janela aberta
+
 O programa:
   1. le e VALIDA o JSON na fronteira (erros viram mensagem, nao traceback);
   2. aloca as reunioes com o guloso em Python (OO);
   3. opcionalmente pede ao Prolog uma alocacao por CSP e ao Lisp os
      horarios livres/ranking de salas, e compara os resultados;
   4. grava dados/saida.json e mostra um relatorio no terminal.
+
+Sobre os caminhos: dentro de um executavel gerado pelo PyInstaller, os
+arquivos embutidos ficam em sys._MEIPASS (pasta temporaria), enquanto os
+dados do usuario devem ficar AO LADO do .exe. As duas pastas sao
+calculadas separadamente em _pasta_recursos() e _pasta_dados().
 """
 
 from __future__ import annotations
@@ -33,9 +42,39 @@ from python_pkg.integracao import (
 )
 from python_pkg.modelo import Agenda, ErroDeAlocacao, minutos
 
-RAIZ = Path(__file__).resolve().parent
-ENTRADA_PADRAO = RAIZ / "dados" / "entrada.json"
-SAIDA_PADRAO = RAIZ / "dados" / "saida.json"
+
+def empacotado() -> bool:
+    """Verdadeiro quando roda como .exe (PyInstaller), falso como script."""
+    return getattr(sys, "frozen", False)
+
+
+def _pasta_recursos() -> Path:
+    """Onde estao os arquivos SOMENTE LEITURA (prolog/agenda.pl, lisp/...).
+
+    Empacotado: sys._MEIPASS, a pasta temporaria onde o PyInstaller
+    descompacta o conteudo embutido. Como script: a pasta do main.py.
+    """
+    if empacotado():
+        return Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    return Path(__file__).resolve().parent
+
+
+def _pasta_dados() -> Path:
+    """Onde ficam os arquivos do usuario (entrada.json e saida.json).
+
+    Empacotado: a pasta do .exe, para o resultado nao some quando o
+    programa fecha (a pasta temporaria do _MEIPASS e apagada).
+    Como script: a pasta do projeto, como antes.
+    """
+    if empacotado():
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent
+
+
+RAIZ = _pasta_recursos()
+PASTA_DADOS = _pasta_dados()
+ENTRADA_PADRAO = PASTA_DADOS / "dados" / "entrada.json"
+SAIDA_PADRAO = PASTA_DADOS / "dados" / "saida.json"
 
 
 def _linha(titulo: str = "") -> str:
@@ -216,16 +255,24 @@ def principal(argv: list[str] | None = None) -> int:
     print(" TRABALHO FINAL 2026/2 - AGENDA DE REUNIOES")
     print("=" * 78)
 
+    # Entrada: se nao houver arquivo ao lado do .exe, usa o embutido. Isso
+    # permite copiar o agenda.exe para qualquer pasta e ele ainda rodar.
+    entrada = argumentos.entrada
+    if not entrada.exists() and entrada == ENTRADA_PADRAO:
+        embutida = _pasta_recursos() / "dados" / "entrada.json"
+        if embutida.exists():
+            entrada = embutida
+
     # --- 1. Fronteira: ler e validar -------------------------------
     try:
-        agenda, solicitacoes = carregar(argumentos.entrada)
+        agenda, solicitacoes = carregar(entrada)
     except ErroDeDados as erro:
         print(f"\n[ERRO DE DADOS] {erro}")
         print("Nada foi alocado. Corrija o arquivo e rode de novo.")
         return 2
 
     print(
-        f"Entrada: {argumentos.entrada.name}  |  "
+        f"Entrada: {entrada.name}  |  "
         f"{len(agenda.salas)} salas, {len(agenda.participantes)} participantes, "
         f"{len(agenda.reunioes)} reunioes, {len(solicitacoes)} solicitacoes"
     )
@@ -290,5 +337,36 @@ def principal(argv: list[str] | None = None) -> int:
     return 0
 
 
+def _pausar_se_duplo_clique() -> None:
+    """Evita que a janela feche antes de o usuario ler o resultado.
+
+    So pausa quando o programa foi aberto por duplo clique no .exe, o que
+    e detectado por nao haver argumentos e existir um console interativo.
+    Rodando pelo terminal, ou com flags, nada muda (nem trava scripts).
+    """
+    if not empacotado():
+        return
+    if len(sys.argv) > 1:
+        return
+    try:
+        if sys.stdin is not None and sys.stdin.isatty():
+            input("\nPressione Enter para fechar...")
+    except (EOFError, KeyboardInterrupt):
+        pass
+
+
+def _executar_com_pausa(argv: list[str] | None = None) -> int:
+    """Roda principal() e pausa no fim quando aberto por duplo clique."""
+    try:
+        return principal(argv)
+    except SystemExit as saida:
+        # argparse encerra com SystemExit (ex.: --help ou flag invalida).
+        codigo = saida.code if isinstance(saida.code, int) else 1
+        _pausar_se_duplo_clique()
+        return codigo
+
+
 if __name__ == "__main__":
-    sys.exit(principal())
+    codigo = _executar_com_pausa()
+    _pausar_se_duplo_clique()
+    sys.exit(codigo)
